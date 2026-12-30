@@ -13,6 +13,7 @@ const productLinks = [
 
 const companyLinks = [
   { label: 'About Us', to: '/about' },
+  { label: 'Security', to: '/security' },
   { label: 'Contact', to: '/contact' },
   { label: 'FAQ', to: '/faq' },
 ];

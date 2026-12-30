@@ -10,6 +10,7 @@ const centerNavItems = [
   { label: 'Solutions', to: '/solutions' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'Security', to: '/security' },
   { label: 'About', to: '/about' },
 ];
 

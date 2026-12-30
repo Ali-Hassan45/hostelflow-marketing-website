@@ -2,145 +2,130 @@ export interface PricingTier {
   id: string;
   name: string;
   tagline: string;
-  priceLabel: string;
+  priceAmount: string;
+  pricePeriod: string;
   billingNote: string;
   highlighted?: boolean;
   ctaLabel: string;
-  ctaType: 'demo' | 'contact';
+  ctaType: 'demo' | 'app';
   features: string[];
 }
 
 export const pricingTiers: PricingTier[] = [
   {
-    id: 'starter',
-    name: 'Starter',
-    tagline: 'For smaller, single-branch hostels moving off manual registers.',
-    priceLabel: 'Contact for Pricing',
-    billingNote: 'Configured based on bed count and enabled modules.',
-    ctaLabel: 'Request Starter Quote',
-    ctaType: 'demo',
+    id: 'basic',
+    name: 'Basic',
+    tagline: 'Essential hostel management for smaller, single-branch properties.',
+    priceAmount: 'PKR 2,000',
+    pricePeriod: '/ month',
+    billingNote: 'Ideal for getting started with digital student & room records.',
+    ctaLabel: 'Get Started with Basic',
+    ctaType: 'app',
     features: [
       'Student records & guardian profiles',
       'Room & bed allocation management',
-      'Fee invoicing & payment tracking',
+      'Monthly fee invoicing & payment tracking',
       'Basic occupancy & collection summaries',
       'Single branch setup',
     ],
   },
   {
-    id: 'professional',
-    name: 'Professional',
-    tagline: 'For growing hostels needing daily operations and staff coordination.',
-    priceLabel: 'Contact for Pricing',
-    billingNote: 'Tailored to property capacity and operational modules.',
+    id: 'standard',
+    name: 'Standard',
+    tagline: 'Complete daily operations and staff coordination for growing hostels.',
+    priceAmount: 'PKR 3,000',
+    pricePeriod: '/ month',
+    billingNote: 'Built for active hostels managing staff, attendance, and dues.',
     highlighted: true,
-    ctaLabel: 'Request Professional Quote',
-    ctaType: 'demo',
+    ctaLabel: 'Get Started with Standard',
+    ctaType: 'app',
     features: [
-      'Everything in Starter',
+      'Everything in Basic',
       'Staff management & role-based permissions',
-      'Attendance & visitor tracking',
-      'Complaints & maintenance workflow',
+      'Daily attendance & visitor logs',
+      'Complaints & maintenance tracking',
       'Expense tracking & financial reports',
     ],
   },
   {
-    id: 'enterprise',
-    name: 'Enterprise',
-    tagline: 'For large properties and multi-branch hostel businesses.',
-    priceLabel: 'Contact for Pricing',
-    billingNote: 'Structured around branch count and organization scale.',
-    ctaLabel: 'Contact Sales',
-    ctaType: 'contact',
+    id: 'advance',
+    name: 'Advance',
+    tagline: 'Full-featured operational control for large & multi-branch hostels.',
+    priceAmount: 'PKR 3,000',
+    pricePeriod: '/ month',
+    billingNote: 'Includes advanced operational modules and centralized oversight.',
+    ctaLabel: 'Get Started with Advance',
+    ctaType: 'app',
     features: [
-      'Everything in Professional',
-      'Multi-branch centralized management',
+      'Everything in Standard',
+      'Multiple branch centralized management',
       'Mess, laundry & inventory modules',
       'Cross-branch reporting & analytics',
-      'Dedicated onboarding consultation',
-    ],
-  },
-  {
-    id: 'custom',
-    name: 'Custom Package',
-    tagline: 'Modular configuration built specifically around your hostel.',
-    priceLabel: 'Request a Custom Package',
-    billingNote: 'Pay only for the modules and capacity your business requires.',
-    ctaLabel: 'Request a Custom Package',
-    ctaType: 'demo',
-    features: [
-      'Select only the modules your hostel uses',
-      'Flexible branch and capacity configuration',
-      'Tailored staff access structure',
-      'Guided setup & demo walkthrough',
-      'Direct consultation with the HostelFlow team',
+      'Priority onboarding walkthrough',
     ],
   },
 ];
 
 export interface ComparisonRow {
   feature: string;
-  starter: string | boolean;
-  professional: string | boolean;
-  enterprise: string | boolean;
-  custom: string | boolean;
+  basic: string | boolean;
+  standard: string | boolean;
+  advance: string | boolean;
 }
 
 export const pricingComparison: ComparisonRow[] = [
   {
     feature: 'Student & Guardian Records',
-    starter: true,
-    professional: true,
-    enterprise: true,
-    custom: 'Configurable',
+    basic: true,
+    standard: true,
+    advance: true,
   },
   {
     feature: 'Rooms & Bed Allocation',
-    starter: true,
-    professional: true,
-    enterprise: true,
-    custom: 'Configurable',
+    basic: true,
+    standard: true,
+    advance: true,
   },
   {
     feature: 'Fee Invoicing & Payment Tracking',
-    starter: true,
-    professional: true,
-    enterprise: true,
-    custom: 'Configurable',
+    basic: true,
+    standard: true,
+    advance: true,
   },
   {
     feature: 'Role-Based Staff Access',
-    starter: false,
-    professional: true,
-    enterprise: true,
-    custom: 'Configurable',
+    basic: false,
+    standard: true,
+    advance: true,
   },
   {
     feature: 'Attendance, Visitors & Complaints',
-    starter: false,
-    professional: true,
-    enterprise: true,
-    custom: 'Configurable',
+    basic: false,
+    standard: true,
+    advance: true,
+  },
+  {
+    feature: 'Expense & Financial Reports',
+    basic: 'Basic',
+    standard: true,
+    advance: true,
   },
   {
     feature: 'Mess, Laundry & Inventory',
-    starter: false,
-    professional: 'Optional',
-    enterprise: true,
-    custom: 'Configurable',
+    basic: false,
+    standard: false,
+    advance: true,
   },
   {
     feature: 'Multiple Branch Management',
-    starter: false,
-    professional: 'Optional',
-    enterprise: true,
-    custom: 'Configurable',
+    basic: false,
+    standard: false,
+    advance: true,
   },
   {
     feature: 'Centralized Reports & Analytics',
-    starter: 'Standard',
-    professional: 'Full',
-    enterprise: 'Cross-Branch',
-    custom: 'Configurable',
+    basic: 'Standard',
+    standard: 'Full',
+    advance: 'Cross-Branch',
   },
 ];
